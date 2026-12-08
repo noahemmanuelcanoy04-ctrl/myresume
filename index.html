@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noah Emmanuel - Personal Resume</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dce9f5, #f4f8fc);
+    margin: 0;
+    padding: 40px 20px;
+    color: #24364b;
+}
+
+/* RESUME CONTAINER */
+.resume {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(11, 44, 80, 0.15);
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #081f3c, #174a7e, #2876b5);
+    color: white;
+    text-align: center;
+    padding: 55px 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 30px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -100px;
+    right: -60px;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border: 20px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+    bottom: -80px;
+    left: -40px;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.profile-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 3px solid #9bd3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+}
+
+header h1 {
+    font-size: 34px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 17px;
+    color: #d6eaff;
+    margin-top: 12px;
+}
+
+.header-line {
+    width: 80px;
+    height: 4px;
+    background: #5db9ff;
+    margin: 20px auto 0;
+    border-radius: 10px;
+}
+
+/* MAIN CONTENT */
+.content {
+    padding: 35px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #123a65;
+    font-size: 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid #dce9f5;
+    padding-bottom: 12px;
+}
+
+h2 span {
+    background: #e6f2ff;
+    color: #174a7e;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 8px 0;
+}
+
+/* CONTACT */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.contact-card {
+    background: #f4f8fc;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #2876b5;
+    transition: 0.3s;
+    overflow-wrap: anywhere;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(23,74,126,0.10);
+}
+
+.contact-card strong {
+    display: block;
+    color: #174a7e;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.contact-card p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ABOUT ME */
+.about-box {
+    background: linear-gradient(135deg, #f0f7ff, #ffffff);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #2876b5;
+}
+
+/* EDUCATION */
+.education-card {
+    background: #f4f8fc;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #174a7e;
+    margin-bottom: 15px;
+}
+
+.education-card h3 {
+    color: #174a7e;
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.education-card p {
+    margin: 4px 0;
+}
+
+/* SKILLS */
+.skills-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0;
+}
+
+.skills-list li {
+    list-style: none;
+    background: #f0f7ff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #d8e9f8;
+    font-size: 15px;
+    font-weight: bold;
+    color: #174a7e;
+    transition: 0.3s;
+}
+
+.skills-list li:hover {
+    background: #174a7e;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* PERSONAL INFORMATION */
+.personal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.personal-card {
+    background: #f4f8fc;
+    padding: 18px 12px;
+    text-align: center;
+    border-radius: 10px;
+    border-bottom: 4px solid #2876b5;
+}
+
+.personal-card strong {
+    display: block;
+    color: #174a7e;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.personal-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(135deg, #081f3c, #174a7e);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+footer p {
+    margin: 0;
+    color: #d6eaff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    header {
+        padding: 40px 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    header p {
+        font-size: 15px;
+    }
+
+    .contact-grid,
+    .skills-list {
+        grid-template-columns: 1fr;
+    }
+
+    .personal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="resume">
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+
+            <div class="profile-icon">
+                👨‍💻
+            </div>
+
+            <h1>Noah Emmanuel L. Canoy</h1>
+
+            <p>BSIT Student | Aspiring IT Professional</p>
+
+            <div class="header-line"></div>
+
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- CONTACT INFORMATION -->
+        <section>
+            <h2><span>📞</span> CONTACT INFORMATION</h2>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <strong>✉ EMAIL</strong>
+                    <p>noahemmanuelcanoy04@gmail.com</p>
+                </div>
+
+                <div class="contact-card">
+                    <strong>☎ PHONE</strong>
+                    <p>09198008353</p>
+                </div>
+
+                <div class="contact-card">
+                    <strong>📍 ADDRESS</strong>
+                    <p>Bagalnga, Compostela, Cebu</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT ME -->
+        <section>
+            <h2><span>👤</span> ABOUT ME</h2>
+
+            <div class="about-box">
+                <p>
+                    I am a hardworking and responsible student who is
+                    willing to learn new skills and gain experience.
+                    I am interested in technology, programming, and
+                    computer-related activities. I am motivated to
+                    improve my knowledge and become a successful
+                    IT professional in the future.
+                </p>
+            </div>
+        </section>
+
+        <!-- EDUCATIONAL BACKGROUND -->
+        <section>
+            <h2><span>🎓</span> EDUCATIONAL BACKGROUND</h2>
+
+            <div class="education-card">
+                <h3>🏫 College</h3>
+                <p><strong>Cebu Technological University</strong></p>
+                <p>Bachelor of Science in Information Technology</p>
+            </div>
+
+            <div class="education-card">
+                <h3>🏫 Senior High School</h3>
+                <p><strong>GreenRose Center for Academe Inc.</strong></p>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section>
+            <h2><span>💻</span> SKILLS</h2>
+
+            <ul class="skills-list">
+                <li>💡 Basic Computer Skills</li>
+                <li>📝 Microsoft Word</li>
+                <li>🌐 Basic HTML and CSS</li>
+                <li>💬 Communication Skills</li>
+                <li>🤝 Teamwork</li>
+                <li>⌨️ Basic Programming</li>
+            </ul>
+        </section>
+
+        <!-- PERSONAL INFORMATION -->
+        <section>
+            <h2><span>📋</span> PERSONAL INFORMATION</h2>
+
+            <div class="personal-grid">
+
+                <div class="personal-card">
+                    <strong>AGE</strong>
+                    <p>18 Years Old</p>
+                </div>
+
+                <div class="personal-card">
+                    <strong>BIRTHDAY</strong>
+                    <p>September 03, 2008</p>
+                </div>
+
+                <div class="personal-card">
+                    <strong>NATIONALITY</strong>
+                    <p>Filipino</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Thank you for viewing my resume! 💙</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
